@@ -8,9 +8,11 @@ Inspired by the activity avatar in Muse, this floating avatar follows session, t
 
 ## Gallery
 
-| Idle | Creating | Waiting | Completed |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/market/state-idle.png" width="150" alt="Idle avatar showing its name"> | <img src="docs/market/state-making.png" width="150" alt="Avatar showing document creation in progress"> | <img src="docs/market/state-waiting.png" width="150" alt="Avatar waiting for results"> | <img src="docs/market/state-done.png" width="150" alt="Completed state with a gold ring"> |
+| Idle | Creating | Replying |
+| :---: | :---: | :---: |
+| <img src="docs/market/state-idle.png" width="150" alt="Idle avatar showing its name"> | <img src="docs/market/state-making.png" width="150" alt="Avatar creating content"> | <img src="docs/market/state-working.png" width="150" alt="Avatar replying"> |
+| **Dancing** | **Done** | **Thinking** |
+| <img src="docs/market/state-dance.png" width="150" alt="Avatar dancing"> | <img src="docs/market/state-done.png" width="150" alt="Completed state with a gold ring"> | <img src="docs/market/state-thinking.png" width="150" alt="Avatar thinking"> |
 
 ### macOS desktop overlay
 

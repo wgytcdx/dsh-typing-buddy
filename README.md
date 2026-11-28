@@ -8,9 +8,11 @@
 
 ## 界面展示
 
-| 空闲 | 正在制作 | 等待结果 | 完成庆祝 |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/market/state-idle.png" width="150" alt="空闲时显示名称"> | <img src="docs/market/state-making.png" width="150" alt="在整理文档"> | <img src="docs/market/state-waiting.png" width="150" alt="等结果回来"> | <img src="docs/market/state-done.png" width="150" alt="完成时显示金色边框"> |
+| 空闲 | 正在制作 | 正在回复 |
+| :---: | :---: | :---: |
+| <img src="docs/market/state-idle.png" width="150" alt="空闲时显示小鲸鱼名称"> | <img src="docs/market/state-making.png" width="150" alt="正在制作"> | <img src="docs/market/state-working.png" width="150" alt="正在回复"> |
+| **跳支舞** | **搞定啦** | **正在思考** |
+| <img src="docs/market/state-dance.png" width="150" alt="跳支舞"> | <img src="docs/market/state-done.png" width="150" alt="完成时显示搞定啦和金色边框"> | <img src="docs/market/state-thinking.png" width="150" alt="正在思考"> |
 
 ### macOS 桌面悬浮窗
 

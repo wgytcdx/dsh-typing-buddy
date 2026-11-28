@@ -1,8 +1,10 @@
 [
-  "docs/market/activity.png",
+  "docs/market/state-dance.png",
+  "docs/market/state-done.png",
+  "docs/market/state-thinking.png",
   "docs/market/state-idle.png",
   "docs/market/state-making.png",
-  "docs/market/state-waiting.png",
-  "docs/market/state-done.png",
+  "docs/market/state-working.png",
+  "docs/market/activity.png",
   "docs/market/appearance.png"
 ]
