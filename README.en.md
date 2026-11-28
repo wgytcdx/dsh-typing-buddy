@@ -1,6 +1,6 @@
 # DSH Activity Avatar
 
-[简体中文](README.md) · [Download v0.2.1](https://github.com/wgytcdx/dsh-typing-buddy/releases/tag/v0.2.1) · [MIT License](LICENSE)
+[简体中文](README.md) · [Download v0.2.2](https://github.com/wgytcdx/dsh-typing-buddy/releases/tag/v0.2.2) · [MIT License](LICENSE)
 
 Inspired by the activity avatar in Muse, this floating avatar follows session, tool, and background activity in the DeepSeek Harness web interface. It displays the current status below its name. Click it for recent activity or right-click to open appearance settings.
 
@@ -24,11 +24,11 @@ The overlay can display the name and activity when the DSH window is hidden. It 
 
 Tested with DSH `0.2.1-rc.2`. The package ID is `dsh-typing-buddy`.
 
-- **Desktop** — In Plugins, choose Add Plugin and the GitHub source, then enter `wgytcdx/dsh-typing-buddy`. You can also extract the [prebuilt package](https://github.com/wgytcdx/dsh-typing-buddy/releases/download/v0.2.1/dsh-typing-buddy-0.2.1.tgz) and select the extracted `package` folder as a local directory.
+- **Desktop** — In Plugins, choose Add Plugin and the GitHub source, then enter `wgytcdx/dsh-typing-buddy`. You can also extract the [prebuilt package](https://github.com/wgytcdx/dsh-typing-buddy/releases/download/v0.2.2/dsh-typing-buddy-0.2.2.tgz) and select the extracted `package` folder as a local directory.
 - **Web** — With DSH CLI and Node.js 22, run:
 
 ```bash
-dsh plugin --profile web add 'github:wgytcdx/dsh-typing-buddy#v0.2.1'
+dsh plugin --profile web add 'github:wgytcdx/dsh-typing-buddy#v0.2.2'
 dsh --profile web
 ```
 

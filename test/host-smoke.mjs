@@ -93,7 +93,7 @@ test("host mounts routes, authenticates, and strips all host paths from config",
   const result = await f.request(configPath);
   assert.equal(result.status, 200);
   const config = await result.json();
-  assert.equal(config.version, "0.2.1");
+  assert.equal(config.version, "0.2.2");
   assert.equal(config.size, 110);
   assert.equal(config.assetPackUrl, "/dsh-typing-buddy/asset-pack.json");
   for (const key of ["avatar", "assetPack", "storageDir"]) assert.equal(config[key], undefined);

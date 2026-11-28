@@ -1,6 +1,6 @@
 # DSH 活动头像
 
-[English](README.en.md) · [下载 v0.2.1](https://github.com/wgytcdx/dsh-typing-buddy/releases/tag/v0.2.1) · [MIT 许可证](LICENSE)
+[English](README.en.md) · [下载 v0.2.2](https://github.com/wgytcdx/dsh-typing-buddy/releases/tag/v0.2.2) · [MIT 许可证](LICENSE)
 
 参考 Muse 的活动头像场景，在 DeepSeek Harness（DSH）右上角用头像显示当前活动。头像下方独立显示名称和状态。点击头像可看最近活动，右键可调整外观。
 
@@ -31,12 +31,12 @@ DSH 窗口隐藏后，桌面伴侣可以继续显示名称和状态。此效果�
 
 已验证 DSH `0.2.1-rc.2`。插件包标识为 `dsh-typing-buddy`，需要带 Web 界面的 DSH。
 
-**桌面版**：打开「插件 → 添加插件」，选择 GitHub 来源，输入 `wgytcdx/dsh-typing-buddy` 并启用。也可下载 [预构建包](https://github.com/wgytcdx/dsh-typing-buddy/releases/download/v0.2.1/dsh-typing-buddy-0.2.1.tgz)，解压后用「本地目录」选择包含 `package.json` 的 `package` 目录。
+**桌面版**：打开「插件 → 添加插件」，选择 GitHub 来源，输入 `wgytcdx/dsh-typing-buddy` 并启用。也可下载 [预构建包](https://github.com/wgytcdx/dsh-typing-buddy/releases/download/v0.2.2/dsh-typing-buddy-0.2.2.tgz)，解压后用「本地目录」选择包含 `package.json` 的 `package` 目录。
 
 **Web 版**：在 Node.js 22 环境中，用 DSH CLI 把指定版本加入 `web` profile。
 
 ```bash
-dsh plugin --profile web add 'github:wgytcdx/dsh-typing-buddy#v0.2.1'
+dsh plugin --profile web add 'github:wgytcdx/dsh-typing-buddy#v0.2.2'
 dsh --profile web
 ```
 
