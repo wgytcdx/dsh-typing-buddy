@@ -204,7 +204,7 @@ test("restyle accepts data images, verifies HTTPS references, and reads current 
   // The bundled active portrait is a local media capability, not a URL sent to Agnes.
   const { id } = f.service.start({ mode: "restyle", prompt: "A graphite sketch" });
   assert.equal((await finished(f.service, id)).status, "completed");
-  assert.match(f.provider.images().at(-1).body.extra_body.image[0], /^data:image\/jpeg;base64,/);
+  assert.equal(f.provider.images().at(-1).body.extra_body.image[0].split(",", 1)[0], "data:image/webp;base64");
   assert.equal(f.provider.calls.some((call) => /localhost|127\.0\.0\.1|\/dsh-typing-buddy\/media\//.test(call.url)), false);
 });
 

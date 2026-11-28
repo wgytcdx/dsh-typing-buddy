@@ -93,7 +93,7 @@ test("host mounts routes, authenticates, and strips all host paths from config",
   const result = await f.request(configPath);
   assert.equal(result.status, 200);
   const config = await result.json();
-  assert.equal(config.version, "0.2.0");
+  assert.equal(config.version, "0.2.1");
   assert.equal(config.size, 110);
   assert.equal(config.assetPackUrl, "/dsh-typing-buddy/asset-pack.json");
   for (const key of ["avatar", "assetPack", "storageDir"]) assert.equal(config[key], undefined);
@@ -102,7 +102,7 @@ test("host mounts routes, authenticates, and strips all host paths from config",
   assert.equal((await fetch(`${f.base}${configPath}`)).status, 401);
   assert.equal((await f.request(configPath, { headers: { "x-test-owner": "member" } })).status, 403);
   assert.equal((await f.request(configPath, { method: "PUT" })).status, 405);
-  assert.equal((await f.request("/dsh-typing-buddy/avatar", { method: "HEAD" })).headers.get("content-type"), "image/jpeg");
+  assert.equal((await f.request("/dsh-typing-buddy/avatar", { method: "HEAD" })).headers.get("content-type"), "image/webp");
   assert.equal((await f.request("/dsh-typing-buddy/packs")).status, 200);
   assert.equal((await f.request("/dsh-typing-buddy/packs")).headers.get("access-control-allow-origin"), null);
   assert.ok(!f.listeners.has("agent-event"));
@@ -330,7 +330,7 @@ test("legacy avatar local file is proxied and dangerous URL schemes fall back", 
   assert.equal(await (await f.request(config.avatarUrl)).text(), "legacy");
   assert.equal((await (await f.request("/dsh-typing-buddy/asset-pack.json")).json()).id, "legacy-avatar");
   const bad = await fixture(t, { avatar: "javascript:alert(1)" });
-  assert.equal((await bad.request("/dsh-typing-buddy/avatar")).headers.get("content-type"), "image/jpeg");
+  assert.equal((await bad.request("/dsh-typing-buddy/avatar")).headers.get("content-type"), "image/webp");
 });
 
 test("every listener, route and controller is released, and cleanup is idempotent", async (t) => {

@@ -309,7 +309,7 @@ export function apply(ctx) {
       }
       if (!packs.candidates?.length) candidates.append(element('p', { class: 'empty', text: '还没有候选形象' })); position();
     }
-    content.append(current, element('p', { class: 'muted', text: '导入主肖像、各状态 MP4 与深色变体。新形象和换装均先预览，再确认激活。生成服务可持续补齐清单中的资产。' }), field('资产包 JSON / 本机清单路径', source), formNotice, importButton, notice, candidates,
+    content.append(current, element('p', { class: 'muted', text: '导入清单可替换主头像和各状态的图片或视频。先创建预览候选，再确认激活。' }), field('资产包 JSON / 本机清单路径', source), formNotice, importButton, notice, candidates,
       element('div', { class: 'actions' }, element('button', { class: 'action', type: 'button', text: '恢复内置形象', onclick: async event => {
         const button = event.currentTarget; button.disabled = true;
         try { const result = await request('/packs/reset', {}); pack = result.pack; hostVersion = ''; render(); notice.textContent = '已恢复内置形象并清理插件候选记录'; await refreshCandidates(); }

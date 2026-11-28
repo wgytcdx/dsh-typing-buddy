@@ -1,4 +1,4 @@
-import builtin from '../assets/avatar.jpg';
+import builtin from '../assets/portrait.webp';
 export { builtin };
 
 export function mediaFor(pack, state, _dark, legacy = '') {

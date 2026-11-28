@@ -1,32 +1,26 @@
 {
   "id": "default",
   "name": "小鲸鱼",
-  "portrait": "assets/avatar.jpg",
+  "portrait": "portrait.webp",
   "states": {
     "idle": {
-      "poster": "assets/avatar.jpg"
+      "video": "idle.mp4"
     },
     "working": {
-      "poster": "assets/avatar.jpg"
+      "video": "working.mp4"
     },
     "making_something": {
-      "poster": "assets/avatar.jpg"
+      "video": "making.mp4"
     },
     "waiting_for_subagents": {
-      "poster": "assets/avatar.jpg"
+      "video": "waiting.mp4"
     },
     "connecting": {
-      "poster": "assets/avatar.jpg"
+      "video": "idle.mp4"
     },
     "milestone_level_up": {
-      "poster": "assets/avatar.jpg"
-    },
-    "dancing": {
-      "poster": "assets/avatar.jpg"
-    },
-    "generating": {
-      "poster": "assets/avatar.jpg"
+      "video": "celebrate.mp4"
     }
   },
-  "dances": []
+  "dances": [{ "video": "dance.mp4" }]
 }

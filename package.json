@@ -1,6 +1,6 @@
 {
   "name": "dsh-typing-buddy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH 活动头像，显示会话与工具状态，支持静音视频、外观设置和形象预览",
   "type": "module",
   "main": "lib/index.js",

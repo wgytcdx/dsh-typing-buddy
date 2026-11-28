@@ -12,12 +12,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const results = path.join(root, 'test-results');
 const [bundle, portrait] = await Promise.all([
   fs.readFile(path.join(root, 'lib/client.js')),
-  fs.readFile(path.join(root, 'assets/avatar.jpg')),
+  fs.readFile(path.join(root, 'assets/portrait.webp')),
 ]);
 // A 1s, 32x32 H.264 fixture, embedded so the test does not need ffmpeg or network access.
 const video = Buffer.from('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', 'base64');
 const base = '/dsh-typing-buddy';
-const imageURL = `${base}/media/portrait.jpg`;
+const imageURL = `${base}/media/portrait.webp`;
 const initialPack = {
   id: 'smoke-active', name: '浏览器测试形象', portrait: imageURL, portrait_dark: `${imageURL}?dark`,
   states: {
@@ -125,7 +125,7 @@ const server = http.createServer(async (req, res) => {
       activePack = structuredClone(initialPack); candidates = [];
       return json(res, { pack: activePack });
     }
-    if (url.pathname === `${base}/media/portrait.jpg`) { res.writeHead(200, { 'Content-Type': 'image/jpeg' }); return res.end(portrait); }
+    if (url.pathname === imageURL) { res.writeHead(200, { 'Content-Type': 'image/webp' }); return res.end(portrait); }
     if ([`${base}/media/light.mp4`, `${base}/media/dark.mp4`].includes(url.pathname)) {
       const match = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
       const start = match ? Number(match[1]) : 0;
@@ -318,7 +318,7 @@ try {
     assert.equal(activePack.id, candidate.id);
     assert.equal(await page.evaluate(() => window.xss), undefined);
     await host.getByRole('button', { name: '恢复内置形象', exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('#dsh-typing-buddy-host')?.shadowRoot.querySelector('.widget img').getAttribute('src') === '/dsh-typing-buddy/media/portrait.jpg');
+    await page.waitForFunction(expected => document.querySelector('#dsh-typing-buddy-host')?.shadowRoot.querySelector('.widget img').getAttribute('src') === expected, imageURL);
     assert.equal(activePack.id, 'smoke-active');
     await page.keyboard.press('Escape');
   });

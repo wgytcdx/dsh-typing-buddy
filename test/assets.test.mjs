@@ -32,21 +32,37 @@ function fixture(t) {
   return { root, input, manifest, manifestPath, storageDir, create };
 }
 
-test("default pack has all eight static fallbacks without invented videos", (t) => {
-  const { create } = fixture(t);
+test("default pack ships the portrait and all six videos and can be copied as a custom pack", (t) => {
+  const { create, input } = fixture(t);
   const store = create();
   const { active, candidates, pending } = store.snapshot();
   assert.equal(active.id, "default");
   assert.deepEqual(Object.keys(active.states), ASSET_STATES);
   for (const state of Object.values(active.states)) {
     assert.equal(state.poster, active.portrait);
-    assert.equal(state.video, undefined);
   }
+  const videos = Object.fromEntries(Object.entries(active.states).filter(([, media]) => media.video)
+    .map(([state, media]) => [state, path.basename(store.resolveMedia(media.video).path)]));
+  assert.deepEqual(videos, {
+    idle: "idle.mp4", working: "working.mp4", making_something: "making.mp4",
+    waiting_for_subagents: "waiting.mp4", connecting: "idle.mp4", milestone_level_up: "celebrate.mp4",
+  });
   assert.equal(active.portrait_dark, undefined);
-  assert.deepEqual(active.dances, []);
+  assert.deepEqual(active.dances.map(({ video }) => path.basename(store.resolveMedia(video).path)), ["dance.mp4"]);
   assert.deepEqual(candidates, []);
   assert.equal(pending, false);
-  assert.ok(store.media(active.portrait.slice(MEDIA_PREFIX.length)));
+  assert.equal(store.resolveMedia(active.portrait).type, "image/webp");
+
+  const { baseDir, manifest } = store.describeActive();
+  const copied = path.join(input, "copied");
+  fs.cpSync(baseDir, copied, { recursive: true });
+  const manifestPath = path.join(copied, "default-pack.json");
+  fs.writeFileSync(manifestPath, JSON.stringify({ ...manifest, id: "copied", name: "我的头像" }));
+  const { pack } = store.preview({ manifestPath });
+  assert.equal(pack.id, "copied");
+  assert.equal(pack.name, "我的头像");
+  assert.equal(pack.missingMedia, undefined);
+  assert.equal(store.active.id, "default");
 });
 
 test("preview is inert; playback assets survive activation and restart, legacy dark fields are ignored", (t) => {
